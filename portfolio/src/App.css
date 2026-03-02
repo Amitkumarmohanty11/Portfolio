@@ -1,0 +1,44 @@
+.section {
+  height: 100vh;
+  padding-top: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.content {
+  max-width: 600px;
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+.home {
+  background: #eeeeee;
+}
+
+.about {
+  background: #dddddd;
+}
+
+.skills {
+  background: #dddddd;
+}
+
+.projects {
+  background: #cccccc;
+}
+
+.contact {
+  background: #bbbbbb;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

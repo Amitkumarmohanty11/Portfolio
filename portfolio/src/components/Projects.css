@@ -1,0 +1,285 @@
+/* ================= SECTION ================= */
+.projects-section {
+  min-height: 100vh;
+  padding: 100px 5%;
+  background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Parallax Background */
+.projects-section::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(0,173,181,0.2), transparent);
+  animation: rotateBg 20s linear infinite;
+  z-index: 0;
+}
+
+@keyframes rotateBg {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ================= TITLE ================= */
+.section-title {
+  text-align: center;
+  color: white;
+  font-size: 40px;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ================= FILTER BUTTONS ================= */
+.filter-buttons {
+  text-align: center;
+  margin-bottom: 50px;
+  position: relative;
+  z-index: 2;
+}
+
+.filter-buttons button {
+  margin: 0 10px;
+  padding: 10px 20px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: white;
+  cursor: pointer;
+  border-radius: 20px;
+  transition: 0.3s;
+  backdrop-filter: blur(10px);
+}
+
+.filter-buttons button:hover,
+.active-filter {
+  background: #00adb5;
+}
+
+/* ================= GRID ================= */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  opacity: 0;
+  transform: translateY(60px);
+  transition: 0.8s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.projects-grid.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================= CARD ================= */
+.project-card {
+  position: relative;
+  height: 350px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #111;
+  backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+/* Remove floating animation (it conflicts with tilt effect) */
+/* If you want floating + tilt together tell me */
+
+/* ================= GRADIENT BORDER ================= */
+.gradient-border {
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  background: linear-gradient(45deg, #00adb5, #ff00ff, #00adb5);
+  background-size: 300%;
+  animation: borderAnim 4s linear infinite;
+  border-radius: 20px;
+  z-index: -1;
+}
+
+@keyframes borderAnim {
+  0% { background-position: 0%; }
+  100% { background-position: 300%; }
+}
+
+/* ================= IMAGE (SMOOTH FADE EFFECT) ================= */
+.project-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 15px;
+  background: #111;
+  transition: opacity 0.6s ease-in-out; /* smooth slide feel */
+}
+
+/* ================= OVERLAY ================= */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  color: white;
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: 0.4s;
+  text-align: center;
+  padding: 20px;
+}
+
+.project-card:hover .overlay {
+  opacity: 1;
+}
+
+.overlay h3 {
+  margin-bottom: 10px;
+}
+
+.overlay button {
+  padding: 10px 20px;
+  border: none;
+  background: #00adb5;
+  cursor: pointer;
+  border-radius: 20px;
+  color: white;
+  transition: 0.3s;
+}
+
+.overlay button:hover {
+  background: #00f7ff;
+}
+
+/* ================= MODAL ================= */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  background: #111;
+  padding: 30px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 600px;
+  text-align: center;
+  color: white;
+  position: relative;
+  animation: scaleUp 0.3s ease;
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.8); }
+  to { transform: scale(1); }
+}
+
+.modal-content img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  object-fit: contain;
+}
+
+.close-icon {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  cursor: pointer;
+  font-size: 22px;
+  color: white;
+  transition: 0.3s;
+}
+
+.close-icon:hover {
+  color: #00adb5;
+  transform: rotate(90deg);
+}
+/* ================= SLIDER ================= */
+.slider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.slider-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.6s ease-in-out;
+}
+
+.slider-track img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 15px;
+  flex-shrink: 0;
+  background: #111;
+}
+
+/* ================= DOTS ================= */
+.dots {
+  position: absolute;
+  bottom: 15px;
+  width: 100%;
+  text-align: center;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin: 0 6px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.active-dot {
+  background: #00adb5;
+  transform: scale(1.3);
+}
+
+/* Mobile Improvements */
+@media (max-width: 768px) {
+  .slider-track img {
+    padding: 10px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .project-card {
+    height: 300px;
+  }
+
+  .section-title {
+    font-size: 30px;
+  }
+}

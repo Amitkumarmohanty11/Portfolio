@@ -1,0 +1,141 @@
+/* ===== FOOTER BASE ===== */
+.footer {
+  position: relative;
+  padding: 60px 8% 30px;
+  transition: all 0.4s ease;
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+}
+
+/* Gradient Top Border */
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, #00d4ff, #0072ff, #00d4ff);
+  background-size: 300%;
+  animation: gradientMove 6s linear infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0%; }
+  100% { background-position: 300%; }
+}
+
+/* ===== DARK MODE ===== */
+.footer.dark {
+  background: #0f2027;
+  color: #ffffff;
+}
+
+/* ===== LIGHT MODE ===== */
+.footer.light {
+  background: #f5f7fa;
+  color: #111;
+}
+
+/* ===== CONTAINER ===== */
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+/* ===== LEFT ===== */
+.footer-left h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.footer-left p {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* ===== CENTER LINKS ===== */
+.footer-center {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-center a {
+  text-decoration: none;
+  color: inherit;
+  font-size: 14px;
+  transition: 0.3s ease;
+}
+
+.footer-center a:hover {
+  color: #00d4ff;
+  transform: translateX(5px);
+}
+
+/* ===== SOCIAL ICONS ===== */
+.footer-right {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-right a {
+  font-size: 22px;
+  color: inherit;
+  transition: 0.3s ease;
+}
+
+.footer-right a:hover {
+  color: #00d4ff;
+  transform: translateY(-5px) scale(1.2);
+}
+
+/* ===== BOTTOM ===== */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 20px;
+  font-size: 14px;
+}
+
+/* Light mode border fix */
+.footer.light .footer-bottom {
+  border-top: 1px solid rgba(0,0,0,0.1);
+}
+
+/* ===== SCROLL TOP BUTTON ===== */
+.scroll-top {
+  background: linear-gradient(135deg, #00d4ff, #0072ff);
+  border: none;
+  padding: 10px 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: white;
+  transition: 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,212,255,0.4);
+}
+
+.scroll-top:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,212,255,0.6);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 15px;
+  }
+}

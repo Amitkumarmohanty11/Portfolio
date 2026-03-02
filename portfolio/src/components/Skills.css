@@ -1,0 +1,104 @@
+.skills-section {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  padding: 100px 50px;
+  color: white;
+  text-align: center;
+}
+
+.skills-section h2 {
+  font-size: 40px;
+  margin-bottom: 60px;
+}
+
+.skills-section span {
+  color: #00f7ff;
+}
+
+/* Layout */
+.skills-container {
+  display: flex;
+  gap: 50px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Glass Card */
+.glass-card {
+  flex: 1;
+  min-width: 320px;
+  padding: 40px;
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 20px rgba(0, 247, 255, 0.2);
+  transition: 0.4s;
+}
+
+.glass-card:hover {
+  transform: rotateY(5deg) scale(1.03);
+  box-shadow: 0 0 40px #00f7ff;
+}
+
+/* Progress Bars */
+.skill-bar {
+  margin-bottom: 25px;
+  text-align: left;
+}
+
+.progress {
+  background: #1a1a1a;
+  height: 8px;
+  border-radius: 5px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00f7ff, #00adb5);
+  border-radius: 5px;
+  position: relative;
+  transition: 1.5s ease;
+  box-shadow: 0 0 15px #00f7ff;
+}
+
+.percent {
+  position: absolute;
+  right: 0;
+  top: -25px;
+  font-size: 12px;
+}
+
+/* Circles */
+.circle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.circle-box {
+  position: relative;
+  text-align: center;
+  transition: 0.4s;
+}
+
+.circle-box:hover {
+  transform: scale(1.1);
+}
+
+.circle-text {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .skills-container {
+    flex-direction: column;
+  }
+}

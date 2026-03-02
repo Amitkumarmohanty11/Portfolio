@@ -1,0 +1,143 @@
+/* ===== SECTION ===== */
+.home-section {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1f1c2c, #928dab);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 20px;
+}
+
+/* ===== GLASS CONTAINER ===== */
+.glass-container {
+  width: 90%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(15px);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 50px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== LEFT SIDE ===== */
+.home-left {
+  flex: 1;
+  color: white;
+}
+
+.intro-text {
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.name {
+  font-size: 42px;
+  margin: 10px 0;
+  font-weight: 700;
+}
+
+/* Perfect one-line alignment */
+.role-line {
+  font-size: 22px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Paragraph */
+.home-left p {
+  margin-top: 20px;
+  line-height: 1.6;
+  max-width: 500px;
+  opacity: 0.9;
+}
+
+/* ===== TYPING ANIMATION ===== */
+.typing-text {
+  color: #00f7ff;
+  border-right: 2px solid #00f7ff;
+  white-space: nowrap;
+  overflow: hidden;
+  display: inline-block;
+  animation: typing 3s steps(20) infinite alternate,
+             blink 0.7s infinite;
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 180px;
+  }
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+/* ===== SOCIAL ICONS ===== */
+.social-icons {
+  margin-top: 25px;
+  display: flex;
+  gap: 20px;
+}
+
+.social-icons a {
+  font-size: 28px;
+  color: white;
+  transition: 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #00f7ff;
+  transform: scale(1.2);
+}
+
+/* ===== RIGHT SIDE ===== */
+.home-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.profile-img {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #00f7ff;
+  box-shadow: 0 0 40px #00f7ff;
+  transition: 0.4s ease;
+}
+
+.profile-img:hover {
+  transform: scale(1.05);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .glass-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .home-left {
+    margin-bottom: 40px;
+  }
+
+  .role-line {
+    justify-content: center;
+  }
+
+  .profile-img {
+    width: 220px;
+    height: 220px;
+  }
+}
